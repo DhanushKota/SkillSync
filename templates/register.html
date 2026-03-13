@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+  <div class="card shadow p-4" style="width: 24rem;">
+    <h4 class="card-title text-center mb-4">Register</h4>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+      {{ form.hidden_tag() }}
+
+      <div class="form-group">
+        {{ form.email(class="form-control", placeholder="Email") }}
+      </div>
+
+      <div class="form-group">
+        {{ form.password(class="form-control", placeholder="Password", type="password") }}
+      </div>
+
+      <div class="form-group">
+        {{ form.confirm_password(class="form-control", placeholder="Confirm Password", type="password") }}
+      </div>
+
+      <div class="form-group">
+        {{ form.user_type(class="form-control") }}
+        {# You could use a SelectField for predefined user types in your FlaskForm for better UX #}
+      </div>
+
+      <div class="form-group text-center">
+        {{ form.submit(class="btn btn-success btn-block") }}
+      </div>
+    </form>
+
+    <p class="text-center mt-3">
+      Already have an account? <a href="{{ url_for('login') }}">Login</a>
+    </p>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<section class="hero align-items-stretch text-white bg-primary mb-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+        <h1 class="display-4 mb-3">Welcome to SkillSync</h1>
+        <p class="lead mb-4">
+            SkillSync is a sophisticated platform designed to facilitate the process of matching resumes with job descriptions. 
+            Our system allows employers to upload job descriptions, and candidates to upload resumes, creating a streamlined process 
+            for finding the perfect match between job openings and potential employees. 
+        </p>
+
+        <!-- Updated: Redirect to login -->
+        <a href="{{ url_for('login') }}" class="btn btn-lg btn-light">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card mb-4 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Resume: Dos and Don'ts</h5>
+        <p class="card-text">Tips on how to build a stellar resume.</p>
+        <a href="https://www.themuse.com/advice/42-resume-dos-and-donts-every-job-seeker-should-know" class="btn btn-primary" target="_blank">Read More</a>
+      </div>
+    </div>
+  </div>
+  
+
+{% endblock %}

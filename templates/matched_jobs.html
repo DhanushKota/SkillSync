@@ -1,0 +1,19 @@
+<!-- templates/matched_jobs.html -->
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2>Recommended Jobs for You</h2>
+  {% if jobs %}
+    <div class="list-group mt-3">
+      {% for job in jobs %}
+        <div class="list-group-item">
+          <h5>{{ job.title }}</h5>
+          <p>{{ job.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No matching jobs found based on your resume or skills.</p>
+  {% endif %}
+</div>
+{% endblock %}
